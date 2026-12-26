@@ -1,0 +1,26 @@
+services:
+  bookmark-sorter:
+    build: .
+    image: bookmark-sorter
+    container_name: bookmark-sorter
+    # Run as you: the agent writes notes into your vault, and it reads (and
+    # refreshes) the Claude credentials in your home directory.
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /home/app
+      BOOKMARK_DIR: /vault/bookmarks
+    volumes:
+      # Your Claude Code login -- this is what makes it run on your
+      # subscription instead of an API key. Mounted read-write so the CLI can
+      # refresh the token.
+      - ${CLAUDE_DIR_HOST:-${HOME}/.claude}:/home/app/.claude:rw
+      # Host bookmark folder -> the only part of the vault the agent can reach.
+      - ${BOOKMARK_DIR_HOST:-/home/andrei/Documents/Vaults/Rebranded/Bookmarks}:/vault/bookmarks:rw
+      # Scratch state the CLI writes next to its config (~/.claude.json etc).
+      - claude-home:/home/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+volumes:
+  claude-home:

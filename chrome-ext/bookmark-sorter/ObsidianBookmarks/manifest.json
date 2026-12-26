@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "ObsidianBookmarks",
+  "description": "Alt+A files the current tab into your Obsidian bookmarks vault.",
+  "version": "0.1.0",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*"
+  ],
+  "action": {
+    "default_title": "Add this tab to Obsidian bookmarks (Alt+A)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "add-bookmark": {
+      "suggested_key": {
+        "default": "Alt+A",
+        "mac": "Alt+A"
+      },
+      "description": "Add the current tab to Obsidian bookmarks"
+    }
+  }
+}

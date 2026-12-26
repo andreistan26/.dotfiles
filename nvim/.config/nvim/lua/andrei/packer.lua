@@ -19,5 +19,11 @@ return require('packer').startup(function(use)
     })
 	use 'sindrets/diffview.nvim'
     use('nvim-treesitter/nvim-treesitter', {run = ':TSUpdate'})
+	use {
+		vim.fn.stdpath('config') .. '/explain.nvim',
+		config = function()
+			require("explain").setup()
+		end,
+	}
 end)
 

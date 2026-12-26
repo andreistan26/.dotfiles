@@ -11,13 +11,14 @@ esac
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
+HISTIGNORE="ls:pwd:clear"
 
 # append to the history file, don't overwrite it
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=100000
+HISTFILESIZE=2000000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -121,20 +122,22 @@ fi
 PROMPT_DIRTRIM=1
 
 alias ls='ls --color'
-export EDITOR='nvim'
-export XDG_CONFIG_HOME='/home/'$USER'/.config'
-export PATH=$PATH:/usr/local/go/bin
-bind 'set bell-style none'
+export EDITOR='vim'
 
-export PATH=$PATH:'/home/'$USER'/.local/bin:~/Documents/Scripts/bin:/var/lib/flatpak/exports/bin:$GOPATH/bin'
-export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export PS1="\[\033[38;5;51m\]\u\[$(tput sgr0)\]\[\033[38;5;15m\]@\[$(tput sgr0)\]\[\033[38;5;10m\]\h\[$(tput sgr0)\]\[\033[38;5;226m\]\w\[$(tput sgr0)\]\[\033[38;5;15m\]\\$\[$(tput sgr0)\]"
-alias fzf-pdf='fzf --bind "enter:execute(open {} &)"'
-alias fzf-jmp='cd "$(dirname "$(fzf)")"'
+export XDG_CONFIG_HOME='/home/andrei/.config'
+bind 'set bell-style none'
+source ~/.path
 
 export FZF_DEFAULT_COMMAND="fdfind . $HOME"
-export GOROOT=/usr/local/go
-export PATH=$PATH:$GOROOT
-alias tmux-kill-single-sess="tmux ls | awk '{if($2 == 1){print $1}}' | sed 's/://' | xargs -n1 -t tmux kill-session -t"
+alias tmux-kill-unnamed-sessions="tmux ls | grep -e '^[0-9]*:' | cut -d ':' -f1 | xargs -I{} tmux kill-session -t {}"
+export DISPLAY=":1"
+
+source /usr/share/doc/fzf/examples/key-bindings.bash
+source ~/.bash.tmux-bash-completion
+
+setxkbmap -layout ro
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
+export FZF_DEFAULT_COMMAND='rg --hidden -l ""'
+source ~/.secrets
